@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProject, projects } from "@/lib/projects";
-import Nav from "@/components/Nav";
-import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import CaseStudy from "./CaseStudy";
 
 interface Props {
@@ -34,9 +34,12 @@ export default async function WorkPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <SmoothScroll>
-      <Nav />
-      <CaseStudy project={project} />
-    </SmoothScroll>
+    <div className="wrap">
+      <Header />
+      <main id="main">
+        <CaseStudy project={project} />
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -1,32 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bricolage",
   display: "swap",
-  weight: "variable",
-  axes: ["opsz", "SOFT", "WONK"],
+  axes: ["opsz"],
 });
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter-tight",
-  display: "swap",
-  weight: ["300", "400", "500"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  weight: ["300", "400"],
-});
-
-const siteUrl = "https://hrihaan.com";
+const siteUrl = "https://hrihaan.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · Hrihaan Bhutani",
   },
   description:
-    "Builder, researcher, and student board trustee building AI tools and working on tech policy. Dublin, CA · Class of 2027.",
+    "Hrihaan Bhutani works on how the environment affects students, physically and socially. Co-founder of RISE and former Student Board Trustee. Dublin, CA · Class of 2027.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -43,22 +28,13 @@ export const metadata: Metadata = {
     siteName: "Hrihaan Bhutani",
     title: "Hrihaan Bhutani",
     description:
-      "Builder, researcher, student board trustee. Dublin, CA · Class of 2027.",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Hrihaan Bhutani",
-      },
-    ],
+      "Co-founder of RISE, researcher, former Student Board Trustee. Dublin, CA · Class of 2027.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Hrihaan Bhutani",
     description:
-      "Builder, researcher, student board trustee. Dublin, CA · Class of 2027.",
-    images: ["/og.png"],
+      "Co-founder of RISE, researcher, former Student Board Trustee. Dublin, CA · Class of 2027.",
   },
   robots: {
     index: true,
@@ -72,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#f8faf7",
   width: "device-width",
   initialScale: 1,
 };
@@ -85,11 +61,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={bricolage.variable}
     >
-      <body className="antialiased">
+      <body>
+        <a href="#main" className="skip">
+          skip to content
+        </a>
         {children}
         <Analytics />
         <SpeedInsights />
