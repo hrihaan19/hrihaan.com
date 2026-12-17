@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowDown, ArrowRight } from "@/components/Arrows";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/Arrows";
 import { projects } from "@/lib/projects";
 import { roles } from "@/lib/leadership";
+import { awards, features } from "@/lib/recognition";
 
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
@@ -17,6 +18,21 @@ const facts = [
 const GITHUB = "https://github.com/hrihaan19";
 const LINKEDIN = "https://www.linkedin.com/in/hrihaan-bhutani-30214a2a4";
 const EMAIL = "hribhu19@gmail.com";
+
+// Text followed by the "leaves the site" arrow. The arrow is tied to the last word so it never
+// wraps onto a line of its own.
+function WithArrow({ text }: { text: string }) {
+  const cut = text.lastIndexOf(" ") + 1;
+  return (
+    <>
+      {text.slice(0, cut)}
+      <span className="whitespace-nowrap">
+        {text.slice(cut)}
+        <ArrowUpRight className="go go-out" />
+      </span>
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -127,6 +143,62 @@ export default function Home() {
                     <span className="stop-aside">{r.years}</span>
                   </div>
                   <p className="stop-body">{r.blurb}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="awards" className="reach" aria-labelledby="awards-heading">
+            <h2 id="awards-heading" className="mark">
+              awards
+            </h2>
+            <ul className="stops stops-roles">
+              {awards.map((a) => {
+                const row = (
+                  <>
+                    <div className="stop-top">
+                      <h3 className="stop-title">
+                        {a.href ? <WithArrow text={a.title} /> : a.title}
+                      </h3>
+                      <span className="stop-aside">{a.date}</span>
+                    </div>
+                    <p className="stop-sub">{a.note}</p>
+                  </>
+                );
+                return a.href ? (
+                  <li key={a.title}>
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" className="stop">
+                      {row}
+                    </a>
+                  </li>
+                ) : (
+                  <li key={a.title} className="stop">
+                    {row}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section id="featured" className="reach" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" className="mark">
+              where i&apos;ve been featured
+            </h2>
+            <ul className="stops stops-minor">
+              {features.map((f) => (
+                <li key={f.href}>
+                  <a
+                    href={f.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stop stop-dated"
+                  >
+                    <span className="stop-name lowercase">
+                      <WithArrow text={f.outlet} />
+                    </span>{" "}
+                    <span className="stop-desc">{f.about}</span>{" "}
+                    <span className="stop-aside">{f.date}</span>
+                  </a>
                 </li>
               ))}
             </ul>
