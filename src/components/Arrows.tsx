@@ -25,6 +25,10 @@ export function ArrowLeft({ className }: { className?: string }) {
   return <Arrow className={className} d="M13 8H3M7 4L3 8l4 4" />;
 }
 
+export function ArrowDown({ className }: { className?: string }) {
+  return <Arrow className={className} d="M8 3v10M4 9l4 4 4-4" />;
+}
+
 export function ArrowUpRight({ className }: { className?: string }) {
   return <Arrow className={className} d="M5 11l6-6M6 5h5v5" />;
 }

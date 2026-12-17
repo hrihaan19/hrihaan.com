@@ -16,6 +16,7 @@
   --rail: 88px;
   --rail-gap: 24px;
   --indent: calc(var(--rail) + var(--rail-gap));
+  --top-pad: 32px;
 
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='120' viewBox='0 0 24 120'%3E%3Cpath d='M12 -120Q22 -90 12 -60T12 0T12 60T12 120T12 180' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3C/svg%3E");
 }
@@ -90,7 +91,7 @@
   .wrap {
     max-width: 736px;
     margin-inline: auto;
-    padding: 32px 24px 0;
+    padding: var(--top-pad) 24px 0;
   }
 
   .skip {
@@ -255,12 +256,59 @@
     pointer-events: none;
   }
 
+  /* The opening screen: just the greeting, with the current leading down the page. */
+  .hello {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: calc(100svh - var(--rail) - var(--top-pad));
+  }
+  .hello h1 {
+    align-self: center;
+    margin: 0;
+    padding-bottom: 8vh;
+    font-size: clamp(2.75rem, 11vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .cue {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 28px;
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .cue:hover {
+    color: var(--ink);
+  }
+  .cue svg {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
   .intro {
-    padding-top: 44px;
+    padding-top: 28px;
   }
   .intro p {
     font-size: 1.0625rem;
     color: var(--text);
+  }
+  .statement {
+    font-size: clamp(2rem, 7.4vw, 2.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+    text-wrap: balance;
   }
 
   .now {
@@ -724,9 +772,10 @@
   :root {
     --rail: 48px;
     --rail-gap: 14px;
+    --top-pad: 20px;
   }
   .wrap {
-    padding: 20px 16px 0;
+    padding: var(--top-pad) 16px 0;
   }
   .head-links {
     gap: 14px;
@@ -742,7 +791,7 @@
     font-size: 1.0625rem;
   }
   .intro {
-    padding-top: 30px;
+    padding-top: 20px;
   }
   .intro p {
     font-size: 1rem;

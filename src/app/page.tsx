@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowRight } from "@/components/Arrows";
+import { ArrowDown, ArrowRight } from "@/components/Arrows";
 import { projects } from "@/lib/projects";
 import { roles } from "@/lib/leadership";
 
@@ -26,8 +26,16 @@ export default function Home() {
         <div className="stream">
           <div className="stream-line" aria-hidden="true" />
 
-          <section className="intro">
-            <h1>i work on how the environment affects students.</h1>
+          <section className="hello" aria-labelledby="hello-heading">
+            <h1 id="hello-heading">Hi, I&apos;m Hrihaan!</h1>
+            <a href="#intro" className="cue">
+              scroll
+              <ArrowDown />
+            </a>
+          </section>
+
+          <section id="intro" className="intro">
+            <h2 className="statement">i work on how the environment affects students.</h2>
             <p>
               physically and socially: the air in a classroom, the heat, the workload, the stress.
               i measure what i can, then try to turn it into policy.
