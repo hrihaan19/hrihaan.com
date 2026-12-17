@@ -14,9 +14,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  experimental: {
-    optimizePackageImports: ["framer-motion"],
-  },
 };
 
 export default nextConfig;
